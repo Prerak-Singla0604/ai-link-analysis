@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Website Link Analysis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #14171f; --muted: #5d6573; --line: #e3e6eb;
+    --accent: #3b5bdb; --accent-soft: #edf1ff; --ok: #1f8a4c; --ok-soft: #e7f6ed;
+    --warn: #a15c00; --warn-soft: #fff4e0; --bad: #c0392b; --bad-soft: #fdecea;
+    --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --panel: #171a21; --ink: #e8eaee; --muted: #9aa3b2; --line: #2a2f3a;
+      --accent: #7c95ff; --accent-soft: #1f2640; --ok: #4cc38a; --ok-soft: #15291f;
+      --warn: #f0b35a; --warn-soft: #2e2414; --bad: #ff7a6b; --bad-soft: #2f1a18;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .links a { margin-left: 14px; font-size: 14px; }
+
+  form { display: flex; gap: 10px; margin: 24px 0 10px; }
+  input[type=text] { flex: 1; padding: 13px 14px; font-size: 16px; border: 1px solid var(--line);
+                     border-radius: 10px; background: var(--panel); color: var(--ink); }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { padding: 12px 20px; font-size: 15px; font-weight: 600; border: 0; border-radius: 10px;
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 7px 12px; font-size: 13px; }
+  .examples { font-size: 13px; color: var(--muted); }
+  .examples button { background: none; color: var(--accent); padding: 2px 6px; font-weight: 500; font-size: 13px; }
+
+  .status { margin: 24px 0; padding: 16px 18px; border-radius: var(--radius); background: var(--panel);
+            border: 1px solid var(--line); display: none; }
+  .status.error { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line);
+             border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite;
+             vertical-align: -3px; margin-right: 10px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .brand { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+           padding: 22px 24px; box-shadow: var(--shadow); margin-top: 24px; }
+  .brand h2 { margin: 0 0 4px; font-size: 24px; }
+  .brand .cat { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .brand p { margin: 10px 0 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px;
+          background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .chip.grey { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+
+  nav.tabs { display: flex; gap: 4px; margin: 26px 0 0; border-bottom: 1px solid var(--line);
+             overflow-x: auto; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  nav.tabs button { background: none; color: var(--muted); border-radius: 0; padding: 12px 14px;
+                    border-bottom: 2px solid transparent; font-weight: 600; white-space: nowrap; }
+  nav.tabs button.active { color: var(--ink); border-bottom-color: var(--accent); }
+  section.tab { display: none; padding-top: 22px; }
+  section.tab.active { display: block; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 16px; }
+  .card h4 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .grid .card { margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .evidence { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--muted);
+              font-size: 13.5px; font-style: italic; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td:first-child { font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  .serp { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--bg); }
+  .serp .url { font-size: 13px; color: var(--muted); }
+  .serp .title { font-size: 19px; color: #1a0dab; margin: 2px 0; }
+  @media (prefers-color-scheme: dark) { .serp .title { color: #8ab4f8; } }
+  .serp .desc { font-size: 14px; color: var(--muted); }
+  .count { font-size: 12px; margin-left: 6px; }
+
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; overflow: auto; font-size: 12.5px; max-height: 70vh; }
+  .notes { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>AI Website Link Analysis</h1>
+      <p class="sub">Competitors, search queries, SEO, services and target audience for any website, powered by Google Gemini.</p>
+    </div>
+    <div class="links">
+      <a href="/docs">API docs</a>
+      <a href="https://github.com/Prerak-Singla0604/ai-link-analysis" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <form id="form">
+    <input type="text" id="url" placeholder="https://example.com" autocomplete="url" required>
+    <button type="submit" id="go">Analyze</button>
+  </form>
+  <div class="examples">Try:
+    <button type="button" data-url="https://www.python.org">python.org</button>
+    <button type="button" data-url="https://stripe.com">stripe.com</button>
+    <button type="button" data-url="https://www.notion.so">notion.so</button>
+    <button type="button" data-url="https://www.zoho.com">zoho.com</button>
+  </div>
+
+  <div id="status" class="status"></div>
+  <div id="result"></div>
+
+  <footer>Results are AI-generated from the website's content. Competitors marked "AI suggested" are not verified research. No search-volume data is shown.</footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+// All model output is escaped before rendering: it is derived from third-party website content.
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const list = (arr) => arr && arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">None identified.</p>`;
+const chips = (arr, cls = "") => (arr || []).map((x) => `<span class="chip ${cls}">${esc(x)}</span>`).join(" ");
+const SOURCE = {
+  web_research: ["Web research", "ok"], mentioned_on_website: ["Named on website", "ok"],
+  ai_suggested: ["AI suggested", "warn"], website_content: ["From website", "ok"], inferred: ["Inferred", "warn"],
+};
+const sourceChip = (s) => { const [label, cls] = SOURCE[s] || [s, "grey"]; return `<span class="chip ${cls}">${esc(label)}</span>`; };
+
+document.querySelectorAll(".examples button").forEach((b) =>
+  b.addEventListener("click", () => { $("#url").value = b.dataset.url; $("#form").requestSubmit(); }));
+
+const STEPS = ["Fetching the website…", "Extracting content from key pages…", "Analyzing with Gemini…",
+               "Writing competitor and SEO insights…", "Almost done…"];
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const url = $("#url").value.trim();
+  if (!url) return;
+  const status = $("#status"), go = $("#go");
+  $("#result").innerHTML = "";
+  status.className = "status"; status.style.display = "block";
+  let step = 0;
+  const tick = () => { status.innerHTML = `<span class="spinner"></span>${STEPS[Math.min(step++, STEPS.length - 1)]}
+    <span class="muted"> (usually 10–15 s; the first request after idle can take up to a minute)</span>`; };
+  tick(); const timer = setInterval(tick, 3500);
+  go.disabled = true;
+  try {
+    const res = await fetch("/link-analysis", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!data) throw new Error(`Server returned HTTP ${res.status}`);
+    if (!data.success) throw new Error(`${data.error?.message || "Analysis failed"} (${data.error?.code || res.status})`);
+    status.style.display = "none";
+    render(data);
+  } catch (err) {
+    status.className = "status error";
+    status.textContent = err.message || String(err);
+  } finally {
+    clearInterval(timer); go.disabled = false;
+  }
+});
+
+function render(d) {
+  const a = d.analysis, m = d.meta, b = d.brand;
+  const tabs = [
+    ["competitors", "Competitors", renderCompetitors(a.competitor_analysis)],
+    ["queries", "Search Queries", renderQueries(a.target_search_queries)],
+    ["seo", "SEO", renderSEO(a.seo_improvements, d.final_url)],
+    ["services", "Top Services", renderServices(a.top_services)],
+    ["audience", "Target Audience", renderAudience(a.target_audience)],
+    ["json", "Raw JSON", `<p><button class="ghost" id="copy">Copy JSON</button>
+       <button class="ghost" id="dl">Download JSON</button></p><pre>${esc(JSON.stringify(d, null, 2))}</pre>`],
+  ];
+  $("#result").innerHTML = `
+    <div class="brand">
+      <div class="cat">${esc(b.category)}</div>
+      <h2>${esc(b.name)}</h2>
+      <a href="${esc(d.final_url)}" target="_blank" rel="noopener noreferrer">${esc(d.final_url)}</a>
+      <p>${esc(b.summary)}</p>
+      ${b.location && b.location !== "Not specified" ? `<p class="muted">📍 ${esc(b.location)}</p>` : ""}
+      <div class="meta">
+        <span class="chip grey">Model: ${esc(m.model)}${m.fallback_used ? " (fallback)" : ""}</span>
+        <span class="chip grey">${(m.total_time_ms / 1000).toFixed(1)} s</span>
+        <span class="chip grey">${m.token_usage.total_tokens.toLocaleString()} tokens</span>
+        <span class="chip grey">≈ $${m.estimated_cost_usd.toFixed(4)}</span>
+        <span class="chip grey">${m.pages_analyzed.length} page(s) analyzed</span>
+        ${m.cached ? `<span class="chip ok">Cached</span>` : ""}
+      </div>
+    </div>
+    ${a.data_quality_notes?.length ? `<div class="notes" style="margin-top:16px"><strong>Notes:</strong> ${a.data_quality_notes.map(esc).join(" · ")}</div>` : ""}
+    <nav class="tabs">${tabs.map(([id, label], i) => `<button data-tab="${id}" class="${i ? "" : "active"}">${label}</button>`).join("")}</nav>
+    ${tabs.map(([id, , html], i) => `<section class="tab ${i ? "" : "active"}" id="tab-${id}">${html}</section>`).join("")}`;
+
+  document.querySelectorAll("nav.tabs button").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button, section.tab").forEach((el) => el.classList.remove("active"));
+    btn.classList.add("active"); $(`#tab-${btn.dataset.tab}`).classList.add("active");
+  }));
+  const json = JSON.stringify(d, null, 2);
+  $("#copy").addEventListener("click", (e) => navigator.clipboard.writeText(json).then(() => (e.target.textContent = "Copied ✓")));
+  $("#dl").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    link.download = `analysis-${new URL(d.final_url).hostname}.json`; link.click();
+  });
+  $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderCompetitors(c) {
+  const rows = c.comparison_table || [];
+  const cols = rows.length ? Object.keys(rows[0]).filter((k) => k !== "comparison") : [];
+  const table = rows.length ? `<div class="card"><h3>Your brand vs competitors</h3><div class="table-wrap"><table>
+      <thead><tr><th>Comparison</th>${cols.map((k) => `<th>${k === "your_brand" ? "Your brand" : esc(k)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${esc(r.comparison)}</td>${cols.map((k) => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div></div>` : "";
+  const comps = (c.competitors || []).map((x) => `<div class="card">
+      <h3>${esc(x.name)}</h3>
+      <div class="meta" style="margin:0 0 8px">${sourceChip(x.source)} <span class="chip grey">Confidence: ${esc(x.confidence)}</span></div>
+      ${x.website && x.website !== "Unknown" ? `<div class="muted">${esc(x.website)}</div>` : ""}
+      <p class="muted">${esc(x.main_service)} · ${esc(x.target_market)}</p>
+      <h4>Strengths</h4>${list(x.strengths)}
+      <h4>Weaknesses / gaps</h4>${list(x.weaknesses_or_gaps)}
+    </div>`).join("");
+  return `
+    <div class="card"><h3>Brand overview</h3><p>${esc(c.brand_overview)}</p>
+      <h4>Main business category</h4><p>${esc(c.main_business_category)}</p>
+      <h4>Main products & services</h4>${chips(c.main_products_services)}</div>
+    ${table}
+    <div class="grid">${comps}</div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h3>Your competitive advantages</h3>${list(c.strengths)}</div>
+      <div class="card"><h3>Opportunities to improve positioning</h3>${list(c.opportunities)}</div>
+    </div>`;
+}
+
+function renderQueries(qs) {
+  return `<div class="card"><h3>Top 5 target search queries</h3><div class="table-wrap"><table>
+    <thead><tr><th>Search query</th><th>Platforms</th><th>Intent</th><th>Business relevance</th><th>Target audience</th></tr></thead>
+    <tbody>${qs.map((q) => `<tr><td>${esc(q.query)}</td><td>${chips(q.platforms)}</td><td>${esc(q.intent)}</td>
+      <td>${esc(q.business_relevance)}</td><td>${esc(q.target_audience)}</td></tr>`).join("")}</tbody>
+  </table></div><p class="muted">No search volumes shown: no search-volume data source is connected.</p></div>`;
+}
+
+function renderSEO(s, url) {
+  const host = (() => { try { return new URL(url).hostname; } catch { return url; } })();
+  return `
+    <div class="card"><h3>Recommended search snippet</h3>
+      <div class="serp"><div class="url">${esc(host)}</div>
+        <div class="title">${esc(s.recommended_title)}</div>
+        <div class="desc">${esc(s.meta_description)}</div></div>
+      <p class="muted">Title: ${s.recommended_title.length} chars <span class="count">(aim ≤ 60)</span> ·
+        Meta description: ${s.meta_description.length} chars <span class="count">(aim 140–160)</span> ·
+        Structure: ${esc(s.title_structure)}</p>
+      <h4>Current title</h4><p>${esc(s.current_title_assessment)}</p>
+      <h4>Current meta description</h4><p>${esc(s.current_meta_description_assessment)}</p>
+    </div>
+    <div class="card"><h3>Keywords</h3>
+      <h4>Primary keyword</h4><span class="chip">${esc(s.primary_keyword)}</span>
+      <h4>Secondary keywords</h4>${chips(s.secondary_keywords, "grey")}
+      <h4>Long-tail keywords</h4>${chips(s.long_tail_keywords, "grey")}
+      <h4>Business keywords</h4>${chips(s.business_keywords, "grey")}
+    </div>
+    <div class="card"><h3>Supporting content to create</h3><div class="table-wrap"><table>
+      <thead><tr><th>Title</th><th>Type</th><th>Target keyword</th><th>Purpose</th></tr></thead>
+      <tbody>${s.supporting_content.map((c) => `<tr><td>${esc(c.title)}</td><td>${esc(c.content_type)}</td>
+        <td>${esc(c.target_keyword)}</td><td>${esc(c.purpose)}</td></tr>`).join("")}</tbody>
+    </table></div></div>
+    ${s.technical_observations?.length ? `<div class="card"><h3>Technical observations</h3>${list(s.technical_observations)}</div>` : ""}`;
+}
+
+function renderServices(svcs) {
+  return `<div class="grid">${svcs.map((s, i) => `<div class="card">
+      <div class="meta" style="margin:0 0 6px"><span class="chip grey">#${i + 1}</span> ${sourceChip(s.source)}</div>
+      <h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>
+      <h4>Target industry</h4><p>${esc(s.target_industry)}</p>
+      <h4>Target customer</h4><p>${esc(s.target_customer)}</p>
+      <h4>Main benefit</h4><p>${esc(s.main_benefit)}</p>
+      ${s.evidence ? `<div class="evidence">“${esc(s.evidence)}”</div>` : ""}
+    </div>`).join("")}</div>`;
+}
+
+function renderAudience(t) {
+  return `
+    <div class="grid">
+      <div class="card"><h3>Primary audience</h3>${list(t.primary_audience)}</div>
+      <div class="card"><h3>Secondary audience</h3>${list(t.secondary_audience)}</div>
+      <div class="card"><h3>Industries & business types</h3>${chips(t.industries)}<div style="height:8px"></div>${chips(t.business_types, "grey")}
+        <h4>Geographic focus</h4><p>${esc(t.geographic_focus)}</p></div>
+      <div class="card"><h3>Customer profiles</h3>${list(t.customer_profiles)}</div>
+      <div class="card"><h3>Needs</h3>${list(t.customer_needs)}<h4>Challenges</h4>${list(t.customer_challenges)}</div>
+      <div class="card"><h3>Interests</h3>${list(t.customer_interests)}</div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Recommended marketing segments</h3><div class="table-wrap"><table>
+      <thead><tr><th>Audience</th><th>Business type</th><th>Requirement</th></tr></thead>
+      <tbody>${t.marketing_segments.map((s) => `<tr><td>${esc(s.audience)}</td><td>${esc(s.business_type)}</td>
+        <td>${esc(s.requirement)}</td></tr>`).join("")}</tbody>
+    </table></div></div>`;
+}
+</script>
+</body>
+</html>

@@ -442,3 +442,10 @@ async def test_all_attempts_fail_raises_llm_error(monkeypatch):
     with pytest.raises(LLMError) as exc:
         await svc.generate_structured("sys", "prompt", LLMAnalysis)
     assert calls == ["primary", "backup"] and exc.value.code == "LLM_TIMEOUT"
+
+
+def test_root_serves_web_ui(client):
+    c, _, _ = client
+    r = c.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert "/link-analysis" in r.text

@@ -5,11 +5,12 @@ from __future__ import annotations
 import logging
 import time
 from collections import defaultdict, deque
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from app.config import get_settings
 from app.schemas import ErrorResponse, LinkAnalysisRequest, LinkAnalysisResponse
@@ -79,9 +80,13 @@ async def on_unhandled(_: Request, exc: Exception):
 
 
 # --------------------------------------------------------------------------- routes
+INDEX_HTML = Path(__file__).parent / "static" / "index.html"
+
+
 @app.get("/", include_in_schema=False)
 async def root():
-    return RedirectResponse("/docs")
+    """Web UI: enter a URL and browse the five analysis sections."""
+    return FileResponse(INDEX_HTML)
 
 
 @app.get("/health", tags=["system"])

@@ -14,6 +14,14 @@ A FastAPI service that reads a website, understands it with **Google Gemini**, a
 >
 > Hosted on Render's free tier. The first request after about 15 minutes of no traffic can take 30–50 s while the instance wakes up.
 
+**Web UI:** open the live demo link, enter any website URL and browse the five sections in tabs: comparison tables, keyword chips, a search-snippet preview, service cards with evidence quotes, and audience segments. There is also a Raw JSON tab with copy and download.
+
+| Competitors | Search queries | SEO |
+|---|---|---|
+| ![Competitors](docs/screenshots/ui-2-competitors.png) | ![Search queries](docs/screenshots/ui-3-queries.png) | ![SEO](docs/screenshots/ui-4-seo.png) |
+| **Top services** | **Target audience** | **Error handling (SSRF blocked)** |
+| ![Services](docs/screenshots/ui-5-services.png) | ![Audience](docs/screenshots/ui-6-audience.png) | ![Error](docs/screenshots/ui-7-error.png) |
+
 ```bash
 curl -X POST https://ai-link-analysis-kbz1.onrender.com/link-analysis \
   -H "Content-Type: application/json" -d '{"url": "https://www.python.org"}'
@@ -80,6 +88,7 @@ POST /link-analysis {url}
 ```
 app/
 ├── main.py                  # FastAPI app, routes, error handlers, rate limiting
+├── static/index.html        # web UI served at / (vanilla HTML/JS, no build step)
 ├── config.py                # env-driven settings (pydantic-settings)
 ├── schemas.py               # LLM output schema + API request/response models
 ├── services/
@@ -109,7 +118,7 @@ python -m scripts.list_models # optional: confirm the model names available to y
 uvicorn app.main:app --host 0.0.0.0 --port 4000
 ```
 
-Swagger UI: <http://localhost:4000/docs> · Health check: <http://localhost:4000/health>
+Web UI: <http://localhost:4000/> · Swagger UI: <http://localhost:4000/docs> · Health check: <http://localhost:4000/health>
 
 Or with Docker:
 ```bash
@@ -220,7 +229,7 @@ meta: gemini-3.5-flash-lite · 10.6 s · 4,640 in / 3,180 out tokens · $0.0093
 ```
 </details>
 
-Screenshots and logs are in [`docs/screenshots/`](docs/screenshots/).
+Screenshots are in [`docs/screenshots/`](docs/screenshots/). The server log is in [`docs/samples/server_log.txt`](docs/samples/server_log.txt).
 
 ---
 
