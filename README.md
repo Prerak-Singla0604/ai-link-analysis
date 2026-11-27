@@ -8,7 +8,16 @@ A FastAPI service that reads a website, understands it with **Google Gemini**, a
 4. **Top 5 services**: taken from the website content, with anything inferred marked `inferred` and an evidence string for each
 5. **Target audience**: primary and secondary audiences, industries, customer profiles, geography, needs, challenges and marketing segments
 
-> **Live demo:** `https://<your-deployment>` · **Docs:** `https://<your-deployment>/docs`
+> **Live demo:** https://ai-link-analysis-kbz1.onrender.com
+> **API endpoint:** `POST https://ai-link-analysis-kbz1.onrender.com/link-analysis`
+> **API docs (Swagger):** https://ai-link-analysis-kbz1.onrender.com/docs
+>
+> Hosted on Render's free tier. The first request after about 15 minutes of no traffic can take 30–50 s while the instance wakes up.
+
+```bash
+curl -X POST https://ai-link-analysis-kbz1.onrender.com/link-analysis \
+  -H "Content-Type: application/json" -d '{"url": "https://www.python.org"}'
+```
 
 ---
 
@@ -370,5 +379,6 @@ Railway and Fly.io work the same way. The container listens on `$PORT`, defaulti
 ## Limitations & next steps
 - **JavaScript-rendered sites** (React SPAs without SSR) can return thin HTML. The API reports `INSUFFICIENT_CONTENT` in that case. A next step would be a headless-browser fallback (Playwright) running in a sandbox.
 - **Bot-protected sites** (Cloudflare challenges and similar) return `SITE_ACCESS_RESTRICTED` or time out. The app deliberately does not try to evade them.
+  Some sites also block cloud-datacenter IPs. For example, freshworks.com works from a home connection but returns 403 to the Render deployment.
 - **No search-volume data.** Integrating Google Ads Keyword Planner or a third-party SEO API would add real volumes.
 - The cache and rate limiter are in-memory, one per process. Use Redis when running more than one instance.
