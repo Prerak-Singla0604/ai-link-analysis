@@ -1,0 +1,8 @@
+{
+    "success": false,
+    "website": "not a url",
+    "error": {
+        "code": "INVALID_URL",
+        "message": "URL contains whitespace or control characters"
+    }
+}

@@ -1,0 +1,36 @@
+INFO:     Started server process [92165]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)
+2026-11-27 22:52:38,869 INFO httpx: HTTP Request: GET https://162.159.140.147/ "HTTP/1.1 200 OK"
+2026-11-27 22:52:39,364 INFO httpx: HTTP Request: GET https://162.159.140.147/products/ "HTTP/1.1 200 OK"
+2026-11-27 22:52:39,399 INFO httpx: HTTP Request: GET https://162.159.140.147/services/ "HTTP/1.1 200 OK"
+2026-11-27 22:52:39,543 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-11-27 22:52:40,186 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-11-27 22:52:40,189 WARNING app.services.llm_service: Grounded competitor search failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g
+2026-11-27 22:52:40,191 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-11-27 22:52:48,480 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-27 22:52:48,498 INFO app.services.analysis_service: Analysed https://www.freshworks.com/ model=gemini-3.5-flash-lite tokens_in=3468 tokens_out=3128 total_ms=9981
+INFO:     127.0.0.1:57608 - "POST /link-analysis HTTP/1.1" 200 OK
+2026-11-27 22:52:49,093 INFO httpx: HTTP Request: GET https://198.137.150.231/ "HTTP/1.1 307 Temporary Redirect"
+2026-11-27 22:52:49,479 INFO httpx: HTTP Request: GET https://198.137.150.231/in "HTTP/1.1 200 OK"
+2026-11-27 22:52:49,964 INFO httpx: HTTP Request: GET https://198.137.150.231/in/professional-services "HTTP/1.1 200 OK"
+2026-11-27 22:52:50,241 INFO httpx: HTTP Request: GET https://198.137.150.231/in/products "HTTP/1.1 200 OK"
+2026-11-27 22:52:50,626 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-11-27 22:52:59,148 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-27 22:52:59,159 INFO app.services.analysis_service: Analysed https://stripe.com/in model=gemini-3.5-flash-lite tokens_in=4640 tokens_out=3180 total_ms=10588
+INFO:     127.0.0.1:57613 - "POST /link-analysis HTTP/1.1" 200 OK
+2026-11-27 22:52:59,582 INFO httpx: HTTP Request: GET https://208.103.161.1/ "HTTP/1.1 301 Moved Permanently"
+2026-11-27 22:52:59,779 INFO httpx: HTTP Request: GET https://208.103.161.1/ "HTTP/1.1 200 OK"
+2026-11-27 22:53:00,017 INFO httpx: HTTP Request: GET https://208.103.161.1/product/all-features "HTTP/1.1 200 OK"
+2026-11-27 22:53:00,312 INFO httpx: HTTP Request: GET https://208.103.161.1/about "HTTP/1.1 200 OK"
+2026-11-27 22:53:00,441 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-11-27 22:53:09,448 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-27 22:53:09,456 INFO app.services.analysis_service: Analysed https://www.notion.com/ model=gemini-3.5-flash-lite tokens_in=3103 tokens_out=3282 total_ms=10237
+INFO:     127.0.0.1:57618 - "POST /link-analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57623 - "POST /link-analysis HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57625 - "POST /link-analysis HTTP/1.1" 400 Bad Request
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [92165]

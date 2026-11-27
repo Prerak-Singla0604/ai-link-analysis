@@ -1,0 +1,384 @@
+{
+    "success": true,
+    "website": "https://www.freshworks.com",
+    "final_url": "https://www.freshworks.com/",
+    "brand": {
+        "name": "Freshworks",
+        "category": "B2B SaaS / Business Software",
+        "summary": "Freshworks provides AI-powered ITSM and customer service software designed to deliver scalable employee and customer experiences. Its unified platform helps agile enterprises and businesses of all sizes boost productivity, streamline operations, and drive growth.",
+        "location": "San Mateo, CA"
+    },
+    "analysis": {
+        "competitor_analysis": {
+            "brand_overview": "Freshworks offers modern, AI-augmented software solutions spanning IT service management, customer support, sales CRM, and marketing automation for businesses worldwide.",
+            "competitors": [
+                {
+                    "name": "ServiceNow",
+                    "website": "https://www.servicenow.com",
+                    "main_service": "Enterprise IT Service Management and Workflow Automation",
+                    "target_market": "Large global enterprises",
+                    "strengths": [
+                        "Extensive enterprise footprint",
+                        "Deep workflow customization",
+                        "Strong market presence in high-end ITSM"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Often complex implementation cycles",
+                        "Higher total cost of ownership",
+                        "Steeper learning curve for users"
+                    ],
+                    "source": "ai_suggested",
+                    "confidence": "high"
+                },
+                {
+                    "name": "Zendesk",
+                    "website": "https://www.zendesk.com",
+                    "main_service": "Customer Service and Support Ticketing Software",
+                    "target_market": "Mid-market to enterprise customer support teams",
+                    "strengths": [
+                        "Strong omnichannel customer support",
+                        "Large marketplace of integrations",
+                        "Established brand recognition in customer service"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Separate legacy architecture for ITSM compared to native unified solutions",
+                        "Pricing tiers can scale quickly"
+                    ],
+                    "source": "ai_suggested",
+                    "confidence": "high"
+                },
+                {
+                    "name": "Salesforce Service Cloud",
+                    "website": "https://www.salesforce.com",
+                    "main_service": "Customer Relationship Management and Service Cloud",
+                    "target_market": "Enterprise sales and support operations",
+                    "strengths": [
+                        "Comprehensive CRM ecosystem",
+                        "Advanced analytics",
+                        "Powerful enterprise customization"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Can be overly complex for mid-market teams",
+                        "Implementation often requires specialized consultants"
+                    ],
+                    "source": "ai_suggested",
+                    "confidence": "high"
+                }
+            ],
+            "strengths": [
+                "Day-one out-of-the-box AI agents and Freddy AI capabilities",
+                "Unified platform combining IT service management (ITSM) and customer service (CX)",
+                "Intuitive user interface that requires less training and drives rapid adoption",
+                "Comprehensive product suite covering ITSM, customer support, sales, and marketing"
+            ],
+            "opportunities": [
+                "Targeting mid-to-large enterprises seeking fast deployment times without legacy complexity",
+                "Positioning unified employee service management (ESM) across non-IT business teams like HR, Finance, and Legal"
+            ],
+            "main_business_category": "Customer & Employee Service Software / ITSM & CRM",
+            "main_products_services": [
+                "Freshservice",
+                "Freshdesk Omni",
+                "Freshdesk",
+                "Freshchat",
+                "Freshsales",
+                "Freshmarketer",
+                "Freshcaller",
+                "Specialized and Managed Services"
+            ],
+            "brand_snapshot": {
+                "main_service": "AI-Powered Customer & Employee Service Software",
+                "target_market": "Agile enterprises and growing businesses worldwide",
+                "key_strength": "Built-in OOTB AI Agents and Freddy AI engine with fast time-to-value",
+                "opportunity": "Expanding enterprise market share through advanced unified service management capabilities"
+            },
+            "brand_competitive_advantages": [
+                "Day-one out-of-the-box AI agents and Freddy AI capabilities",
+                "Unified platform combining IT service management (ITSM) and customer service (CX)",
+                "Intuitive user interface that requires less training and drives rapid adoption",
+                "Comprehensive product suite covering ITSM, customer support, sales, and marketing"
+            ],
+            "market_positioning_opportunities": [
+                "Targeting mid-to-large enterprises seeking fast deployment times without legacy complexity",
+                "Positioning unified employee service management (ESM) across non-IT business teams like HR, Finance, and Legal"
+            ],
+            "comparison_table": [
+                {
+                    "comparison": "Brand Name",
+                    "your_brand": "Freshworks",
+                    "ServiceNow": "ServiceNow",
+                    "Zendesk": "Zendesk",
+                    "Salesforce Service Cloud": "Salesforce Service Cloud"
+                },
+                {
+                    "comparison": "Main Service",
+                    "your_brand": "AI-Powered Customer & Employee Service Software",
+                    "ServiceNow": "Enterprise IT Service Management and Workflow Automation",
+                    "Zendesk": "Customer Service and Support Ticketing Software",
+                    "Salesforce Service Cloud": "Customer Relationship Management and Service Cloud"
+                },
+                {
+                    "comparison": "Target Market",
+                    "your_brand": "Agile enterprises and growing businesses worldwide",
+                    "ServiceNow": "Large global enterprises",
+                    "Zendesk": "Mid-market to enterprise customer support teams",
+                    "Salesforce Service Cloud": "Enterprise sales and support operations"
+                },
+                {
+                    "comparison": "Key Strength",
+                    "your_brand": "Built-in OOTB AI Agents and Freddy AI engine with fast time-to-value",
+                    "ServiceNow": "Extensive enterprise footprint",
+                    "Zendesk": "Strong omnichannel customer support",
+                    "Salesforce Service Cloud": "Comprehensive CRM ecosystem"
+                },
+                {
+                    "comparison": "Gap / Opportunity",
+                    "your_brand": "Expanding enterprise market share through advanced unified service management capabilities",
+                    "ServiceNow": "Often complex implementation cycles",
+                    "Zendesk": "Separate legacy architecture for ITSM compared to native unified solutions",
+                    "Salesforce Service Cloud": "Can be overly complex for mid-market teams"
+                }
+            ]
+        },
+        "target_search_queries": [
+            {
+                "query": "AI powered ITSM and customer service software",
+                "platforms": [
+                    "Google"
+                ],
+                "intent": "Service Search",
+                "business_relevance": "Directly matches core product offerings and search terms used by IT and customer service leaders.",
+                "target_audience": "IT Directors, Customer Support Managers, Enterprise Buyers"
+            },
+            {
+                "query": "Best help desk software for growing businesses",
+                "platforms": [
+                    "Facebook"
+                ],
+                "intent": "Business Discovery",
+                "business_relevance": "Captures community and peer recommendations in business groups looking for scalable support desks.",
+                "target_audience": "Small business owners, Operations Managers"
+            },
+            {
+                "query": "#CustomerServiceSoftware",
+                "platforms": [
+                    "Instagram"
+                ],
+                "intent": "Inspiration",
+                "business_relevance": "Engages visual and trend-focused branding and software feature showcases.",
+                "target_audience": "CX professionals, Marketing leaders"
+            },
+            {
+                "query": "Enterprise AI agent workflow automation for IT service management",
+                "platforms": [
+                    "LinkedIn"
+                ],
+                "intent": "B2B Search",
+                "business_relevance": "Attracts enterprise decision-makers searching for operational efficiency and AI automation.",
+                "target_audience": "CIOs, VP of Infrastructure, IT Leaders"
+            },
+            {
+                "query": "AI helpdesk",
+                "platforms": [
+                    "X"
+                ],
+                "intent": "Service Search",
+                "business_relevance": "Short-form keyword search used by tech professionals and industry commentators.",
+                "target_audience": "Tech enthusiasts, IT professionals, startup founders"
+            }
+        ],
+        "seo_improvements": {
+            "primary_keyword": "AI-Powered Customer & Employee Service Software",
+            "secondary_keywords": [
+                "IT Service Management",
+                "Customer Support Software",
+                "ITSM software",
+                "Freddy AI",
+                "IT Asset Management"
+            ],
+            "long_tail_keywords": [
+                "AI powered ITSM and customer service software",
+                "unified platform for employee and customer service",
+                "AI agents for automated service operations"
+            ],
+            "business_keywords": [
+                "Freshservice",
+                "Freshdesk",
+                "Freshsales",
+                "Freshchat"
+            ],
+            "current_title_assessment": "The current title is strong, clear, and highlights primary product categories alongside brand identity.",
+            "recommended_title": "AI-Powered Customer & Employee Service Software | Freshworks",
+            "title_structure": "Primary Keyword | Brand",
+            "current_meta_description_assessment": "The meta description is concise, well-crafted, highlights key benefits, and stays within optimal character limits.",
+            "meta_description": "Freshworks provides AI-powered ITSM and customer service software to deliver scalable employee and customer experiences designed to boost productivity.",
+            "supporting_content": [
+                {
+                    "content_type": "Industry page",
+                    "title": "ITSM for Enterprise Organizations",
+                    "target_keyword": "Enterprise IT Service Management",
+                    "purpose": "Target large-scale organizations looking to streamline operations with ITIL-aligned service management."
+                },
+                {
+                    "content_type": "Service page",
+                    "title": "Freshservice Managed and Optimization Services",
+                    "target_keyword": "Managed ITSM services",
+                    "purpose": "Highlight expert configuration, administration, and advisory support offerings."
+                },
+                {
+                    "content_type": "FAQ",
+                    "title": "Frequently Asked Questions About Freddy AI Agents",
+                    "target_keyword": "AI agents for customer support",
+                    "purpose": "Answer common technical and operational questions regarding AI-powered workflow automation."
+                }
+            ],
+            "technical_observations": [
+                "Structured data Organization markup is correctly implemented with detailed product and address data.",
+                "Meta title and description tags are properly populated across main landing pages.",
+                "High reliance on rich media and video objects requires optimized asset delivery for fast page loads."
+            ]
+        },
+        "top_services": [
+            {
+                "name": "Freshservice",
+                "description": "IT service management (ITSM) software designed to modernize IT operations, asset management, and employee service workflows.",
+                "target_industry": "Information Technology & Enterprise Operations",
+                "target_customer": "IT Directors, CIOs, and Support Teams",
+                "main_benefit": "Fewer outages, reduced downtime, and streamlined IT service operations.",
+                "source": "website_content",
+                "evidence": "Freshservice named a Leader in the 2026 Gartner Magic Quadrant for IT Service Management Platforms"
+            },
+            {
+                "name": "Freshdesk Omni",
+                "description": "All-in-one, omnichannel customer support solution supercharged with generative AI.",
+                "target_industry": "Customer Support & Customer Experience",
+                "target_customer": "Customer Support Managers and Service Agents",
+                "main_benefit": "Faster resolution times and unified customer history across email, chat, SMS, and voice.",
+                "source": "website_content",
+                "evidence": "All-in one, omnichannel solution supercharged with generative AI."
+            },
+            {
+                "name": "Freshchat",
+                "description": "Conversational support and self-service across digital channels powered by AI agents.",
+                "target_industry": "E-Commerce, SaaS, and Digital Services",
+                "target_customer": "Support Leaders and Engagement Teams",
+                "main_benefit": "Engage customers instantly and automate routine service operations around the clock.",
+                "source": "website_content",
+                "evidence": "Conversational support and self-service across digital channels."
+            },
+            {
+                "name": "Freshsales",
+                "description": "AI-powered sales CRM designed to help sales teams sell smarter and close deals faster.",
+                "target_industry": "Sales and Business Development",
+                "target_customer": "Sales Managers and Sales Representatives",
+                "main_benefit": "Unite sales and marketing to drive productivity with integrated AI.",
+                "source": "website_content",
+                "evidence": "Sell smarter and close faster with the AI-powered sales CRM."
+            },
+            {
+                "name": "Freshworks Specialized Services",
+                "description": "Professional services including managed services, optimization, advisory, and health assessments for Freshworks products.",
+                "target_industry": "Enterprise Business Software",
+                "target_customer": "System Administrators and Enterprise Executives",
+                "main_benefit": "Expert guidance and configuration to maximize ROI across customer and employee service platforms.",
+                "source": "website_content",
+                "evidence": "Packages to support your needs throughout your entire customer journey."
+            }
+        ],
+        "target_audience": {
+            "primary_audience": [
+                "IT Professionals",
+                "Customer Support Leaders",
+                "Enterprise Executives",
+                "Sales Managers"
+            ],
+            "secondary_audience": [
+                "HR Professionals",
+                "Finance Teams",
+                "Legal Teams",
+                "System Administrators"
+            ],
+            "industries": [
+                "Information Technology",
+                "Retail and E-commerce",
+                "Telecommunications",
+                "Financial Services",
+                "Racing and Sports Technology"
+            ],
+            "business_types": [
+                "Agile Enterprises",
+                "Managed Service Providers (MSPs)",
+                "Growing Businesses",
+                "Enterprise Organizations"
+            ],
+            "customer_profiles": [
+                "CIO / VP of Infrastructure",
+                "Customer Service Manager",
+                "IT Support Lead",
+                "Sales Team Manager"
+            ],
+            "geographic_focus": "Global (serves United States, India, United Kingdom, Germany, France, Australia, Netherlands, and worldwide)",
+            "customer_needs": [
+                "Unified service management platform",
+                "Always-on AI-powered support and self-service",
+                "IT asset visibility and lifecycle management",
+                "Faster incident resolution times"
+            ],
+            "customer_challenges": [
+                "Operational complexity and siloing between departments",
+                "High volume of repetitive support requests and tickets",
+                "Downtime and outages impacting business productivity",
+                "Difficulty scaling support without exponentially increasing costs"
+            ],
+            "customer_interests": [
+                "Generative AI workflow automation",
+                "ITIL best practices",
+                "Omnichannel customer communication",
+                "Seamless software integrations"
+            ],
+            "marketing_segments": [
+                {
+                    "audience": "IT Directors",
+                    "business_type": "Enterprise IT",
+                    "requirement": "Robust ITSM and IT Asset Management capabilities to reduce outages and maintain compliance."
+                },
+                {
+                    "audience": "Customer Support Managers",
+                    "business_type": "Customer Service",
+                    "requirement": "Omnichannel ticketing and conversational AI agents to speed up resolution times."
+                },
+                {
+                    "audience": "Business Operations Leaders",
+                    "business_type": "Cross-functional Teams (HR, Finance, Legal)",
+                    "requirement": "Unified employee service management (ESM) hub for effortless internal requests."
+                }
+            ]
+        },
+        "data_quality_notes": [
+            "Content was extracted directly from Freshworks homepage, services, and product pages.",
+            "Competitor details were generated using standard industry intelligence for B2B SaaS ITSM and CRM providers (ServiceNow, Zendesk, Salesforce)."
+        ]
+    },
+    "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "fallback_used": false,
+        "cached": false,
+        "pages_analyzed": [
+            "https://www.freshworks.com/",
+            "https://www.freshworks.com/services/",
+            "https://www.freshworks.com/products/"
+        ],
+        "content_chars_sent": 14452,
+        "fetch_time_ms": 981,
+        "llm_time_ms": 9000,
+        "total_time_ms": 9981,
+        "token_usage": {
+            "input_tokens": 3468,
+            "output_tokens": 3128,
+            "total_tokens": 6596
+        },
+        "estimated_cost_usd": 0.00886,
+        "competitor_research_sources": [],
+        "disclaimer": "Competitors marked 'ai_suggested' are AI-generated suggestions, not verified market research; 'web_research' competitors come from Google Search grounding (see competitor_research_sources). No search-volume data is reported because no search-volume data source is connected."
+    }
+}

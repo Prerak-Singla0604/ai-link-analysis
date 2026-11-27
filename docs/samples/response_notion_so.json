@@ -1,0 +1,394 @@
+{
+    "success": true,
+    "website": "https://www.notion.so",
+    "final_url": "https://www.notion.com/",
+    "brand": {
+        "name": "Notion",
+        "category": "All-in-one AI Workspace & Knowledge Base Software",
+        "summary": "Notion is an AI-powered all-in-one workspace that combines docs, wikis, databases, and custom agents into a single system of record. It helps teams and companies manage projects, triage feedback, automate workflows, and collaborate faster.",
+        "location": "San Francisco, CA"
+    },
+    "analysis": {
+        "competitor_analysis": {
+            "brand_overview": "Notion positions itself as the AI-native workspace and knowledge base of choice for modern teams, startups, and enterprise organizations, focusing on flexibility, custom agents, and unified documentation.",
+            "competitors": [
+                {
+                    "name": "Google Docs",
+                    "website": "workspace.google.com",
+                    "main_service": "Cloud-based document creation and collaborative editing",
+                    "target_market": "Individuals, education, and enterprises",
+                    "strengths": [
+                        "Ubiquitous adoption",
+                        "Real-time multiplayer editing",
+                        "Deep integration with Google Workspace"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Less flexible database and wiki structuring compared to Notion",
+                        "Fragmented file management across Google Drive"
+                    ],
+                    "source": "mentioned_on_website",
+                    "confidence": "high"
+                },
+                {
+                    "name": "Asana",
+                    "website": "www.asana.com",
+                    "main_service": "Project and task management",
+                    "target_market": "Project managers and growing teams",
+                    "strengths": [
+                        "Robust task tracking",
+                        "Kanban boards and timelines",
+                        "Dedicated workflow automation"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Less suited for generalized note-taking, wikis, and unstructured document drafting",
+                        "Can feel heavier for lightweight teams"
+                    ],
+                    "source": "mentioned_on_website",
+                    "confidence": "high"
+                },
+                {
+                    "name": "Confluence",
+                    "website": "www.atlassian.com/software/confluence",
+                    "main_service": "Team workspace and enterprise wiki",
+                    "target_market": "Engineering and corporate enterprise teams",
+                    "strengths": [
+                        "Deep integration with Jira and Atlassian ecosystem",
+                        "Strong enterprise documentation features"
+                    ],
+                    "weaknesses_or_gaps": [
+                        "Often considered less flexible and harder to customize than Notion",
+                        "UI can feel rigid for general creative workflows"
+                    ],
+                    "source": "mentioned_on_website",
+                    "confidence": "high"
+                }
+            ],
+            "strengths": [
+                "Recognized as G2\u2019s #1 knowledge base for 3 consecutive years",
+                "Combines traditional document building blocks with advanced AI custom agents and cross-app search",
+                "Adopted by 62% of Fortune 100 companies and over 50% of YC companies",
+                "Over 100 million users across more than 50 countries"
+            ],
+            "opportunities": [
+                "Targeting security-conscious enterprises requiring data loss prevention and custom data residency",
+                "Empowering developers to build specialized agents and connect external MCP servers directly into team workflows"
+            ],
+            "main_business_category": "Collaboration & Productivity Software",
+            "main_products_services": [
+                "Notion AI Workspace",
+                "Notion Custom Agents",
+                "Knowledge Base & Wikis",
+                "Project & Task Management",
+                "Notion Calendar & Dashboards"
+            ],
+            "brand_snapshot": {
+                "main_service": "All-in-one AI workspace and knowledge base",
+                "target_market": "Teams, startups, enterprises, and developers",
+                "key_strength": "Highly customizable building blocks combined with native AI and cross-app search",
+                "opportunity": "Further expanding enterprise adoption and advanced agentic workflow automation"
+            },
+            "brand_competitive_advantages": [
+                "Recognized as G2\u2019s #1 knowledge base for 3 consecutive years",
+                "Combines traditional document building blocks with advanced AI custom agents and cross-app search",
+                "Adopted by 62% of Fortune 100 companies and over 50% of YC companies",
+                "Over 100 million users across more than 50 countries"
+            ],
+            "market_positioning_opportunities": [
+                "Targeting security-conscious enterprises requiring data loss prevention and custom data residency",
+                "Empowering developers to build specialized agents and connect external MCP servers directly into team workflows"
+            ],
+            "comparison_table": [
+                {
+                    "comparison": "Brand Name",
+                    "your_brand": "Notion",
+                    "Google Docs": "Google Docs",
+                    "Asana": "Asana",
+                    "Confluence": "Confluence"
+                },
+                {
+                    "comparison": "Main Service",
+                    "your_brand": "All-in-one AI workspace and knowledge base",
+                    "Google Docs": "Cloud-based document creation and collaborative editing",
+                    "Asana": "Project and task management",
+                    "Confluence": "Team workspace and enterprise wiki"
+                },
+                {
+                    "comparison": "Target Market",
+                    "your_brand": "Teams, startups, enterprises, and developers",
+                    "Google Docs": "Individuals, education, and enterprises",
+                    "Asana": "Project managers and growing teams",
+                    "Confluence": "Engineering and corporate enterprise teams"
+                },
+                {
+                    "comparison": "Key Strength",
+                    "your_brand": "Highly customizable building blocks combined with native AI and cross-app search",
+                    "Google Docs": "Ubiquitous adoption",
+                    "Asana": "Robust task tracking",
+                    "Confluence": "Deep integration with Jira and Atlassian ecosystem"
+                },
+                {
+                    "comparison": "Gap / Opportunity",
+                    "your_brand": "Further expanding enterprise adoption and advanced agentic workflow automation",
+                    "Google Docs": "Less flexible database and wiki structuring compared to Notion",
+                    "Asana": "Less suited for generalized note-taking, wikis, and unstructured document drafting",
+                    "Confluence": "Often considered less flexible and harder to customize than Notion"
+                }
+            ]
+        },
+        "target_search_queries": [
+            {
+                "query": "all-in-one AI workspace for team collaboration",
+                "platforms": [
+                    "Google",
+                    "LinkedIn"
+                ],
+                "intent": "Service Search",
+                "business_relevance": "Directly matches Notion's core value proposition as an AI workspace.",
+                "target_audience": "Operations leaders, founders, and team managers"
+            },
+            {
+                "query": "#NotionAI #Workspace",
+                "platforms": [
+                    "Instagram",
+                    "X"
+                ],
+                "intent": "Inspiration",
+                "business_relevance": "Engages visual creators, freelancers, and tech enthusiasts sharing aesthetic setups.",
+                "target_audience": "Individual users, students, and digital creators"
+            },
+            {
+                "query": "how to build custom AI agents for project management",
+                "platforms": [
+                    "Google",
+                    "LinkedIn"
+                ],
+                "intent": "B2B Search",
+                "business_relevance": "Targets technical users looking to leverage Notion Custom Agents.",
+                "target_audience": "Developers, CTOs, and product leads"
+            },
+            {
+                "query": "Best team knowledge base and wiki tool",
+                "platforms": [
+                    "Google",
+                    "Facebook"
+                ],
+                "intent": "Business Discovery",
+                "business_relevance": "Directly aligns with Notion's recognized position as a leading knowledge base.",
+                "target_audience": "Small business owners and HR managers"
+            },
+            {
+                "query": "Notion setup for startup product roadmap",
+                "platforms": [
+                    "X",
+                    "Instagram",
+                    "Facebook"
+                ],
+                "intent": "Inspiration",
+                "business_relevance": "Captures startup founders and community members looking for workflow templates.",
+                "target_audience": "Startup founders and product managers"
+            }
+        ],
+        "seo_improvements": {
+            "primary_keyword": "AI workspace",
+            "secondary_keywords": [
+                "knowledge base",
+                "custom agents",
+                "team collaboration tool",
+                "all-in-one workspace"
+            ],
+            "long_tail_keywords": [
+                "AI workspace that works for you",
+                "build custom agents for team workflows",
+                "search across all your apps with AI"
+            ],
+            "business_keywords": [
+                "Notion AI",
+                "Notion workspace",
+                "Notion templates",
+                "Notion enterprise"
+            ],
+            "current_title_assessment": "The current title is concise, impactful, and directly highlights the core value proposition and brand name.",
+            "recommended_title": "The AI Workspace That Works For You | Notion",
+            "title_structure": "Primary Benefit / Proposition | Brand Name",
+            "current_meta_description_assessment": "The meta description clearly explains product capabilities (Custom Agents, search apps, automate busywork) and fits optimal length guidelines.",
+            "meta_description": "Build Custom Agents, search across all your apps, and automate busywork. Discover the AI workspace where teams get more done, faster with Notion.",
+            "supporting_content": [
+                {
+                    "content_type": "Service page",
+                    "title": "Notion AI and Custom Agents Overview",
+                    "target_keyword": "custom agents",
+                    "purpose": "Explain how teams can build and deploy AI agents for automated workflows."
+                },
+                {
+                    "content_type": "Industry page",
+                    "title": "Notion for Startups and Scaleups",
+                    "target_keyword": "startup workspace",
+                    "purpose": "Highlight case studies and adoption statistics from YC and high-growth companies."
+                },
+                {
+                    "content_type": "FAQ",
+                    "title": "Enterprise Security and Data Privacy FAQ",
+                    "target_keyword": "enterprise workspace security",
+                    "purpose": "Address compliance, data residency, and data loss prevention for enterprise buyers."
+                },
+                {
+                    "content_type": "Blog post",
+                    "title": "How to Build a System of Record for Your Team",
+                    "target_keyword": "knowledge base",
+                    "purpose": "Educate users on consolidating documents, wikis, and tasks into Notion."
+                },
+                {
+                    "content_type": "Location page",
+                    "title": "Notion Global Offices and San Francisco HQ",
+                    "target_keyword": "Notion headquarters",
+                    "purpose": "Provide company background and office location details."
+                }
+            ],
+            "technical_observations": [
+                "Structured data markup includes Organization, WebSite, and SoftwareApplication schemas.",
+                "Multi-language support is implemented via extensive footer locale links.",
+                "Clear meta tags, Open Graph tags, and Twitter card descriptions are present."
+            ]
+        },
+        "top_services": [
+            {
+                "name": "Notion AI Workspace",
+                "description": "An all-in-one workspace combining docs, wikis, databases, and task lists into a single system of record.",
+                "target_industry": "Technology, Startups, Enterprise",
+                "target_customer": "Teams and organizations",
+                "main_benefit": "Brings everything into one system to speed up collaboration and decisions.",
+                "source": "website_content",
+                "evidence": "Bring everything into one system of record."
+            },
+            {
+                "name": "Notion Custom Agents",
+                "description": "Specialized AI agents built for team workflows to handle research, responses, and connected app actions.",
+                "target_industry": "Software Development, Operations, Support",
+                "target_customer": "Developers, operations leads, support teams",
+                "main_benefit": "Keep work moving 24/7 by automating repetitive tasks and triage.",
+                "source": "website_content",
+                "evidence": "Notion Custom Agents help our team go beyond doing work with AI to building AI tools that do the work for them."
+            },
+            {
+                "name": "Team Knowledge Base",
+                "description": "Structured documentation and wiki capabilities recognized as G2\u2019s #1 knowledge base for 3 consecutive years.",
+                "target_industry": "All Industries",
+                "target_customer": "Company-wide teams",
+                "main_benefit": "Centralizes company knowledge so teams can get answers instantly with citations.",
+                "source": "website_content",
+                "evidence": "G2\u2019s #1 knowledge base for 3 consecutive years"
+            },
+            {
+                "name": "Project & Task Management",
+                "description": "Kanban boards, task lists, and databases to track product feedback, roadmaps, and sprint progress.",
+                "target_industry": "Product, Engineering, Project Management",
+                "target_customer": "Product managers and project leads",
+                "main_benefit": "Move work across statuses and track projects flexibly without juggling multiple tools.",
+                "source": "website_content",
+                "evidence": "Want a task list? A product roadmap? A design repository? They are now all in one place."
+            },
+            {
+                "name": "Connected Apps Search & Automation",
+                "description": "Integrations and AI search across all connected third-party apps to automate reporting and workflows.",
+                "target_industry": "IT, Security, Corporate Operations",
+                "target_customer": "IT administrators, security teams, executives",
+                "main_benefit": "Eliminate busywork by searching across all apps and automating weekly reporting.",
+                "source": "website_content",
+                "evidence": "Build Custom Agents, search across all your apps, and automate busywork."
+            }
+        ],
+        "target_audience": {
+            "primary_audience": [
+                "Teams that ship products",
+                "Startup founders and CEOs",
+                "Product managers and designers",
+                "Software developers"
+            ],
+            "secondary_audience": [
+                "Enterprise executives",
+                "Operations leaders",
+                "Individual creators and students",
+                "Consultants"
+            ],
+            "industries": [
+                "Technology",
+                "Software Development",
+                "Venture Capital & Startups",
+                "Product Design"
+            ],
+            "business_types": [
+                "Startups",
+                "Small businesses",
+                "Enterprise organizations",
+                "Developer teams"
+            ],
+            "customer_profiles": [
+                "Co-founder & CEO",
+                "Sr. Director of Product Design",
+                "Head of Operations & Internal AI",
+                "Product Manager"
+            ],
+            "geographic_focus": "Global presence with over 100M users in over 50 countries and offices worldwide",
+            "customer_needs": [
+                "Consolidating multiple work tools into a single workspace",
+                "Automating busywork and weekly reporting with AI",
+                "Building custom agents and workflows",
+                "Instant answers from team knowledge bases with citations"
+            ],
+            "customer_challenges": [
+                "Managing information sprawl across dozens of open browser tabs and disconnected apps",
+                "Slower collaboration and decision-making due to tool fragmentation",
+                "Manual and repetitive administrative tasks slowing down product delivery"
+            ],
+            "customer_interests": [
+                "AI-native productivity tools",
+                "Computing history, art, and alternative programming languages",
+                "Streamlined team collaboration and workflow customization"
+            ],
+            "marketing_segments": [
+                {
+                    "audience": "Startups & Scaleups",
+                    "business_type": "High-growth tech companies",
+                    "requirement": "Agile project roadmaps and lightweight knowledge bases to stay small while doing more."
+                },
+                {
+                    "audience": "Enterprise Organizations",
+                    "business_type": "Fortune 100 companies",
+                    "requirement": "Secure system of record with data loss prevention, audit logs, and custom AI agents."
+                },
+                {
+                    "audience": "Developers & IT Leads",
+                    "business_type": "Engineering teams",
+                    "requirement": "APIs, MCP servers, and connected-app actions to orchestrate developer tools."
+                }
+            ]
+        },
+        "data_quality_notes": [
+            "All extracted details are grounded directly in the provided Notion website content and metadata.",
+            "Competitors (Google Docs, Asana, Confluence) are explicitly named on the website.",
+            "No external traffic or search volume metrics were utilized."
+        ]
+    },
+    "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "fallback_used": false,
+        "cached": false,
+        "pages_analyzed": [
+            "https://www.notion.com/",
+            "https://www.notion.com/about",
+            "https://www.notion.com/product/all-features"
+        ],
+        "content_chars_sent": 12378,
+        "fetch_time_ms": 1221,
+        "llm_time_ms": 9015,
+        "total_time_ms": 10237,
+        "token_usage": {
+            "input_tokens": 3103,
+            "output_tokens": 3282,
+            "total_tokens": 6385
+        },
+        "estimated_cost_usd": 0.009136,
+        "competitor_research_sources": [],
+        "disclaimer": "Competitors marked 'ai_suggested' are AI-generated suggestions, not verified market research; 'web_research' competitors come from Google Search grounding (see competitor_research_sources). No search-volume data is reported because no search-volume data source is connected."
+    }
+}
